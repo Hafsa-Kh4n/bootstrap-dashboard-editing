@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Hafsa's FYP - Tables</title>
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Main CSS -->
+    <link href="css/sb-admin-2.css" rel="stylesheet">
+    <!-- DataTables -->
+    <link href="vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
+
+    <style>
+        /* =============================================
+           TABLES PAGE - PASTEL GLASSMORPHISM THEME
+           ============================================= */
+
+        body {
+            background: #FFF0F8 !important;
+            font-family: 'Poppins', sans-serif !important;
+        }
+
+        /* Animated background blobs */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.3;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatBlob 9s ease-in-out infinite alternate;
+        }
+        body::before {
+            width: 450px; height: 450px;
+            background: radial-gradient(circle, #fda4af, #c084fc);
+            top: -120px; right: -80px;
+        }
+        body::after {
+            width: 380px; height: 380px;
+            background: radial-gradient(circle, #a5f3fc, #818cf8);
+            bottom: -60px; left: -60px;
+            animation-delay: 4s;
+        }
+        @keyframes floatBlob {
+            0%   { transform: translate(0,0) scale(1); }
+            100% { transform: translate(30px, 25px) scale(1.08); }
+        }
+
+        #wrapper, #content-wrapper, #content, .container-fluid {
+            position: relative; z-index: 1;
+        }
+
+        /* ---- Topbar ---- */
+        .topbar {
+            background: rgba(255,240,248,0.88) !important;
+            backdrop-filter: blur(14px) !important;
+            border-bottom: 1px solid rgba(240,171,252,0.3) !important;
+            box-shadow: 0 2px 20px rgba(192,132,252,0.1) !important;
+        }
+
+        /* ---- Page heading section ---- */
+        .page-heading-section {
+            background: linear-gradient(135deg, rgba(240,171,252,0.35), rgba(165,180,252,0.35));
+            border-radius: 20px;
+            padding: 20px 28px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.65);
+            box-shadow: 0 4px 20px rgba(192,132,252,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: slideDown 0.5s ease both;
+        }
+        @keyframes slideDown {
+            from { opacity:0; transform: translateY(-18px); }
+            to   { opacity:1; transform: translateY(0); }
+        }
+        .page-heading-section h1 {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #9333ea, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .page-heading-section p {
+            margin: 4px 0 0;
+            font-size: 0.8rem;
+            color: #a78bca;
+        }
+        .heading-icon {
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, #f0abfc, #818cf8);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.2rem;
+            box-shadow: 0 4px 14px rgba(192,132,252,0.4);
+            flex-shrink: 0;
+        }
+        .heading-left { display: flex; align-items: center; gap: 16px; }
+
+        /* Export button */
+        .btn-export {
+            background: linear-gradient(135deg, #f0abfc, #818cf8) !important;
+            border: none !important;
+            border-radius: 12px !important;
+            color: white !important;
+            font-size: 0.8rem !important;
+            font-weight: 600 !important;
+            padding: 10px 20px !important;
+            box-shadow: 0 4px 14px rgba(192,132,252,0.35) !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+            letter-spacing: 0.3px;
+        }
+        .btn-export:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 8px 22px rgba(192,132,252,0.45) !important;
+            color: white !important;
+        }
+
+        /* ---- Summary stat chips (new!) ---- */
+        .stat-chips {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.5s ease 0.1s both;
+        }
+        .stat-chip {
+            background: rgba(255,255,255,0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.8);
+            border-radius: 14px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 16px rgba(192,132,252,0.1);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            min-width: 150px;
+        }
+        .stat-chip:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(192,132,252,0.2);
+        }
+        .chip-icon {
+            width: 38px; height: 38px;
+            border-radius: 11px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.95rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        .chip-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #a78bca; }
+        .chip-value { font-size: 1.15rem; font-weight: 700; color: #3b1f8c; line-height: 1; }
+
+        @keyframes fadeInUp {
+            from { opacity:0; transform: translateY(20px); }
+            to   { opacity:1; transform: translateY(0); }
+        }
+
+        /* ---- Glass table card ---- */
+        .glass-table-card {
+            background: rgba(255,255,255,0.62) !important;
+            backdrop-filter: blur(18px) !important;
+            -webkit-backdrop-filter: blur(18px) !important;
+            border: 1px solid rgba(255,255,255,0.82) !important;
+            border-radius: 22px !important;
+            box-shadow: 0 8px 32px rgba(168,85,247,0.1) !important;
+            overflow: hidden;
+            animation: fadeInUp 0.55s ease 0.2s both;
+        }
+
+        .glass-table-card .card-header {
+            background: linear-gradient(135deg, rgba(240,171,252,0.35), rgba(165,180,252,0.35)) !important;
+            border-bottom: 1px solid rgba(255,255,255,0.6) !important;
+            padding: 18px 24px !important;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .glass-table-card .card-header h6 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 0.95rem;
+            background: linear-gradient(90deg, #9333ea, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .glass-table-card .card-header h6::before {
+            content: '';
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f0abfc, #818cf8);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .glass-table-card .card-body {
+            background: transparent !important;
+            padding: 20px !important;
+        }
+
+        /* ---- DataTables custom styles ---- */
+
+        /* Search input */
+        div.dataTables_wrapper div.dataTables_filter input {
+            border: 1.5px solid rgba(192,132,252,0.4) !important;
+            border-radius: 12px !important;
+            padding: 7px 14px !important;
+            font-size: 0.82rem !important;
+            color: #5a4e8c !important;
+            background: rgba(255,255,255,0.8) !important;
+            backdrop-filter: blur(8px) !important;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+            outline: none !important;
+        }
+        div.dataTables_wrapper div.dataTables_filter input:focus {
+            border-color: #c084fc !important;
+            box-shadow: 0 0 0 3px rgba(192,132,252,0.18) !important;
+        }
+        div.dataTables_wrapper div.dataTables_filter label {
+            color: #7c6fae !important;
+            font-size: 0.82rem !important;
+            font-weight: 600 !important;
+        }
+
+        /* Length select */
+        div.dataTables_wrapper div.dataTables_length select {
+            border: 1.5px solid rgba(192,132,252,0.4) !important;
+            border-radius: 10px !important;
+            padding: 5px 10px !important;
+            color: #5a4e8c !important;
+            background: rgba(255,255,255,0.8) !important;
+            font-size: 0.82rem !important;
+        }
+        div.dataTables_wrapper div.dataTables_length label {
+            color: #7c6fae !important;
+            font-size: 0.82rem !important;
+            font-weight: 600 !important;
+        }
+
+        /* Info text */
+        div.dataTables_wrapper div.dataTables_info {
+            color: #a78bca !important;
+            font-size: 0.78rem !important;
+            padding-top: 10px !important;
+        }
+
+        /* Pagination */
+        div.dataTables_wrapper div.dataTables_paginate .paginate_button {
+            border-radius: 10px !important;
+            border: none !important;
+            color: #7c6fae !important;
+            font-size: 0.82rem !important;
+            margin: 0 2px !important;
+            padding: 5px 12px !important;
+            transition: all 0.2s ease !important;
+        }
+        div.dataTables_wrapper div.dataTables_paginate .paginate_button:hover {
+            background: rgba(192,132,252,0.15) !important;
+            color: #7c3aed !important;
+            border: none !important;
+        }
+        div.dataTables_wrapper div.dataTables_paginate .paginate_button.current,
+        div.dataTables_wrapper div.dataTables_paginate .paginate_button.current:hover {
+            background: linear-gradient(135deg, #f0abfc, #818cf8) !important;
+            color: white !important;
+            border: none !important;
+            box-shadow: 0 4px 12px rgba(192,132,252,0.35) !important;
+        }
+
+        /* Table itself */
+        #dataTable {
+            border-collapse: separate !important;
+            border-spacing: 0 !important;
+        }
+
+        /* Table header */
+        #dataTable thead th {
+            background: linear-gradient(135deg, rgba(240,171,252,0.25), rgba(165,180,252,0.25)) !important;
+            color: #6b21a8 !important;
+            font-size: 0.72rem !important;
+            font-weight: 700 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 1.2px !important;
+            border: none !important;
+            padding: 14px 16px !important;
+            white-space: nowrap;
+        }
+        #dataTable thead th:first-child { border-radius: 12px 0 0 0 !important; }
+        #dataTable thead th:last-child  { border-radius: 0 12px 0 0 !important; }
+
+        /* Sort arrows */
+        #dataTable thead th.sorting::after,
+        #dataTable thead th.sorting_asc::after,
+        #dataTable thead th.sorting_desc::after {
+            color: #c084fc !important;
+            opacity: 1 !important;
+        }
+
+        /* Table rows */
+        #dataTable tbody tr {
+            transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
+            border-bottom: 1px solid rgba(240,171,252,0.18) !important;
+        }
+        #dataTable tbody tr:hover {
+            background: rgba(240,171,252,0.14) !important;
+            transform: scale(1.005) !important;
+            box-shadow: 0 4px 16px rgba(192,132,252,0.12) !important;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Alternating pastel row colors */
+        #dataTable tbody tr:nth-child(odd)  td { background: rgba(255,255,255,0.55) !important; }
+        #dataTable tbody tr:nth-child(even) td { background: rgba(245,235,255,0.38) !important; }
+        #dataTable tbody tr:hover td { background: transparent !important; }
+
+        /* Table cells */
+        #dataTable tbody td {
+            border: none !important;
+            padding: 13px 16px !important;
+            font-size: 0.84rem !important;
+            color: #4c3a7a !important;
+            vertical-align: middle !important;
+        }
+
+        /* Name column — avatar style */
+        #dataTable tbody td:first-child {
+            font-weight: 600 !important;
+            color: #6d28d9 !important;
+        }
+
+        /* Office column — pastel pill */
+        .office-pill {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+        .office-Tokyo       { background: rgba(253,230,138,0.5); color: #92400e; }
+        .office-London      { background: rgba(167,243,208,0.5); color: #065f46; }
+        .office-Edinburgh   { background: rgba(186,230,253,0.5); color: #0369a1; }
+        .office-NewYork     { background: rgba(221,214,254,0.5); color: #5b21b6; }
+        .office-SanFrancisco{ background: rgba(251,207,232,0.5); color: #9d174d; }
+        .office-Singapore   { background: rgba(254,215,170,0.5); color: #9a3412; }
+        .office-Sidney      { background: rgba(209,250,229,0.5); color: #064e3b; }
+        .office-default     { background: rgba(229,231,235,0.5); color: #4b5563; }
+
+        /* Salary — colored text */
+        #dataTable tbody td.salary-cell {
+            font-weight: 700 !important;
+            color: #9333ea !important;
+        }
+
+        /* Age — subtle badge */
+        .age-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .age-young  { background: rgba(167,243,208,0.5); color: #065f46; }
+        .age-mid    { background: rgba(186,230,253,0.5); color: #0369a1; }
+        .age-senior { background: rgba(253,230,138,0.5); color: #92400e; }
+
+        /* Footer & scroll */
+        footer.sticky-footer {
+            background: rgba(255,240,248,0.75) !important;
+            backdrop-filter: blur(10px) !important;
+            border-top: 1px solid rgba(240,171,252,0.25) !important;
+            color: #a78bca !important;
+        }
+        .scroll-to-top {
+            background: linear-gradient(135deg, #f0abfc, #818cf8) !important;
+            border: none !important;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+<div id="wrapper">
+
+    <!-- Sidebar -->
+    <ul class="navbar-nav sidebar sidebar-dark accordion" id="accordionSidebar">
+        <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+            <div class="sidebar-brand-icon rotate-n-15"><i class="fas fa-laugh-wink"></i></div>
+            <div class="sidebar-brand-text mx-3">Hafsa's FYP</div>
+        </a>
+        <hr class="sidebar-divider my-0">
+        <li class="nav-item">
+            <a class="nav-link" href="index.html"><i class="fas fa-fw fa-tachometer-alt"></i><span>Dashboard</span></a>
+        </li>
+        <hr class="sidebar-divider">
+        <div class="sidebar-heading">Interface</div>
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
+                <i class="fas fa-fw fa-cog"></i><span>Components</span>
+            </a>
+            <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Custom Components:</h6>
+                    <a class="collapse-item" href="buttons.html">Buttons</a>
+                    <a class="collapse-item" href="cards.html">Cards</a>
+                </div>
+            </div>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities" aria-expanded="true" aria-controls="collapseUtilities">
+                <i class="fas fa-fw fa-wrench"></i><span>Utilities</span>
+            </a>
+            <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Custom Utilities:</h6>
+                    <a class="collapse-item" href="utilities-color.html">Colors</a>
+                    <a class="collapse-item" href="utilities-border.html">Borders</a>
+                    <a class="collapse-item" href="utilities-animation.html">Animations</a>
+                    <a class="collapse-item" href="utilities-other.html">Other</a>
+                </div>
+            </div>
+        </li>
+        <hr class="sidebar-divider">
+        <div class="sidebar-heading">Addons</div>
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages" aria-expanded="true" aria-controls="collapsePages">
+                <i class="fas fa-fw fa-folder"></i><span>Pages</span>
+            </a>
+            <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Login Screens:</h6>
+                    <a class="collapse-item" href="login.html">Login</a>
+                    <a class="collapse-item" href="register.html">Register</a>
+                    <a class="collapse-item" href="forgot-password.html">Forgot Password</a>
+                    <div class="collapse-divider"></div>
+                    <h6 class="collapse-header">Other Pages:</h6>
+                    <a class="collapse-item" href="404.html">404 Page</a>
+                    <a class="collapse-item" href="blank.html">Blank Page</a>
+                </div>
+            </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="charts.html"><i class="fas fa-fw fa-chart-area"></i><span>Charts</span></a></li>
+        <li class="nav-item active"><a class="nav-link" href="tables.html"><i class="fas fa-fw fa-table"></i><span>Tables</span></a></li>
+        <hr class="sidebar-divider d-none d-md-block">
+        <div class="text-center d-none d-md-inline">
+            <button class="rounded-circle border-0" id="sidebarToggle"></button>
+        </div>
+    </ul>
+    <!-- End Sidebar -->
+
+    <div id="content-wrapper" class="d-flex flex-column">
+        <div id="content">
+
+            <!-- Topbar -->
+            <nav class="navbar navbar-expand navbar-light topbar mb-4 static-top">
+                <form class="form-inline">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                </form>
+                <form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
+                    <div class="input-group">
+                        <input type="text" class="form-control bg-light border-0 small" placeholder="Search for..." aria-label="Search">
+                        <div class="input-group-append">
+                            <button class="btn btn-primary" type="button"><i class="fas fa-search fa-sm"></i></button>
+                        </div>
+                    </div>
+                </form>
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item dropdown no-arrow mx-1">
+                        <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button" data-toggle="dropdown">
+                            <i class="fas fa-bell fa-fw"></i>
+                            <span class="badge badge-danger badge-counter">3+</span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown no-arrow mx-1">
+                        <a class="nav-link dropdown-toggle" href="#" id="messagesDropdown" role="button" data-toggle="dropdown">
+                            <i class="fas fa-envelope fa-fw"></i>
+                            <span class="badge badge-danger badge-counter">7</span>
+                        </a>
+                    </li>
+                    <div class="topbar-divider d-none d-sm-block"></div>
+                    <li class="nav-item dropdown no-arrow">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown">
+                            <span class="mr-2 d-none d-lg-inline text-gray-600 small">Hafsa</span>
+                            <img class="img-profile rounded-circle" src="img/i love you.jfif">
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+                            <a class="dropdown-item" href="#"><i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i> Profile</a>
+                            <a class="dropdown-item" href="#"><i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i> Settings</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                                <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i> Logout
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+            <!-- End Topbar -->
+
+            <!-- Page Content -->
+            <div class="container-fluid">
+
+                <!-- Page Heading -->
+                <div class="page-heading-section">
+                    <div class="heading-left">
+                        <div class="heading-icon"><i class="fas fa-table"></i></div>
+                        <div>
+                            <h1>Employee Data Table</h1>
+                            <p>Sortable, searchable records — powered by DataTables</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-export">
+                        <i class="fas fa-download mr-2"></i> Export CSV
+                    </button>
+                </div>
+
+                <!-- Summary Stat Chips -->
+                <div class="stat-chips">
+                    <div class="stat-chip">
+                        <div class="chip-icon" style="background: linear-gradient(135deg,#f9a8d4,#ec4899);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <div class="chip-label">Total Employees</div>
+                            <div class="chip-value">57</div>
+                        </div>
+                    </div>
+                    <div class="stat-chip">
+                        <div class="chip-icon" style="background: linear-gradient(135deg,#c084fc,#9333ea);">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <div class="chip-label">Offices</div>
+                            <div class="chip-value">7</div>
+                        </div>
+                    </div>
+                    <div class="stat-chip">
+                        <div class="chip-icon" style="background: linear-gradient(135deg,#93c5fd,#3b82f6);">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div>
+                            <div class="chip-label">Top Salary</div>
+                            <div class="chip-value">$1.2M</div>
+                        </div>
+                    </div>
+                    <div class="stat-chip">
+                        <div class="chip-icon" style="background: linear-gradient(135deg,#6ee7b7,#10b981);">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div>
+                            <div class="chip-label">Roles</div>
+                            <div class="chip-value">32</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Card -->
+                <div class="card glass-table-card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold">DataTables — Employee Records</h6>
+                        <span style="font-size:0.72rem; color:#a78bca; font-weight:600;">Click any column header to sort</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Position</th>
+                                        <th>Office</th>
+                                        <th>Age</th>
+                                        <th>Start Date</th>
+                                        <th>Salary</th>
+                                    </tr>
+                                </thead>
+                                <tfoot>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Position</th>
+                                        <th>Office</th>
+                                        <th>Age</th>
+                                        <th>Start Date</th>
+                                        <th>Salary</th>
+                                    </tr>
+                                </tfoot>
+                                <tbody>
+                                    <tr><td>Tiger Nixon</td><td>System Architect</td><td><span class="office-pill office-Edinburgh">Edinburgh</span></td><td><span class="age-badge age-senior">61</span></td><td>2011/04/25</td><td class="salary-cell">$320,800</td></tr>
+                                    <tr><td>Garrett Winters</td><td>Accountant</td><td><span class="office-pill office-Tokyo">Tokyo</span></td><td><span class="age-badge age-senior">63</span></td><td>2011/07/25</td><td class="salary-cell">$170,750</td></tr>
+                                    <tr><td>Ashton Cox</td><td>Junior Technical Author</td><td><span class="office-pill office-SanFrancisco">San Francisco</span></td><td><span class="age-badge age-senior">66</span></td><td>2009/01/12</td><td class="salary-cell">$86,000</td></tr>
+                                    <tr><td>Cedric Kelly</td><td>Senior Javascript Developer</td><td><span class="office-pill office-Edinburgh">Edinburgh</span></td><td><span class="age-badge age-young">22</span></td><td>2012/03/29</td><td class="salary-cell">$433,060</td></tr>
+                                    <tr><td>Airi Satou</td><td>Accountant</td><td><span class="office-pill office-Tokyo">Tokyo</span></td><td><span class="age-badge age-mid">33</span></td><td>2008/11/28</td><td class="salary-cell">$162,700</td></tr>
+                                    <tr><td>Brielle Williamson</td><td>Integration Specialist</td><td><span class="office-pill office-NewYork">New York</span></td><td><span class="age-badge age-senior">61</span></td><td>2012/12/02</td><td class="salary-cell">$372,000</td></tr>
+                                    <tr><td>Herrod Chandler</td><td>Sales Assistant</td><td><span class="office-pill office-SanFrancisco">San Francisco</span></td><td><span class="age-badge age-senior">59</span></td><td>2012/08/06</td><td class="salary-cell">$137,500</td></tr>
+                                    <tr><td>Rhona Davidson</td><td>Integration Specialist</td><td><span class="office-pill office-Tokyo">Tokyo</span></td><td><span class="age-badge age-senior">55</span></td><td>2010/10/14</td><td class="salary-cell">$327,900</td></tr>
+                                    <tr><td>Colleen Hurst</td><td>Javascript Developer</td><td><span class="office-pill office-SanFrancisco">San Francisco</span></td><td><span class="age-badge age-mid">39</span></td><td>2009/09/15</td><td class="salary-cell">$205,500</td></tr>
+                                    <tr><td>Sonya Frost</td><td>Software Engineer</td><td><span class="office-pill office-Edinburgh">Edinburgh</span></td><td><span class="age-badge age-young">23</span></td><td>2008/12/13</td><td class="salary-cell">$103,600</td></tr>
+                                    <tr><td>Jena Gaines</td><td>Office Manager</td><td><span class="office-pill office-London">London</span></td><td><span class="age-badge age-mid">30</span></td><td>2008/12/19</td><td class="salary-cell">$90,560</td></tr>
+                                    <tr><td>Quinn Flynn</td><td>Support Lead</td><td><span class="office-pill office-Edinburgh">Edinburgh</span></td><td><span class="age-badge age-young">22</span></td><td>2013/03/03</td><td class="salary-cell">$342,000</td></tr>
+                                    <tr><td>Charde Marshall</td><td>Regional Director</td><td><span class="office-pill office-SanFrancisco">San Francisco</span></td><td><span class="age-badge age-mid">36</span></td><td>2008/10/16</td><td class="salary-cell">$470,600</td></tr>
+                                    <tr><td>Haley Kennedy</td><td>Senior Marketing Designer</td><td><span class="office-pill office-London">London</span></td><td><span class="age-badge age-mid">43</span></td><td>2012/12/18</td><td class="salary-cell">$313,500</td></tr>
+                                    <tr><td>Tatyana Fitzpatrick</td><td>Regional Director</td><td><span class="office-pill office-London">London</span></td><td><span class="age-badge age-young">19</span></td><td>2010/03/17</td><td class="salary-cell">$385,750</td></tr>
+                                    <tr><td>Michael Silva</td><td>Marketing Designer</td><td><span class="office-pill office-London">London</span></td><td><span class="age-badge age-senior">66</span></td><td>2012/11/27</td><td class="salary-cell">$198,500</td></tr>
+                                    <tr><td>Paul Byrd</td><td>Chief Financial Officer (CFO)</td><td><span class="office-pill office-NewYork">New York</span></td><td><span class="age-badge age-senior">64</span></td><td>2010/06/09</td><td class="salary-cell">$725,000</td></tr>
+                                    <tr><td>Gloria Little</td><td>Systems Administrator</td><td><span class="office-pill office-NewYork">New York</span></td><td><span class="age-badge age-senior">59</span></td><td>2009/04/10</td><td class="salary-cell">$237,500</td></tr>
+                                    <tr><td>Bradley Greer</td><td>Software Engineer</td><td><span class="office-pill office-London">London</span></td><td><span class="age-badge age-mid">41</span></td><td>2012/10/13</td><td class="salary-cell">$132,000</td></tr>
+                                    <tr><td>Dai Rios</td><td>Personnel Lead</td><td><span class="office-pill office-Edinburgh">Edinburgh</span></td><td><span class="age-badge age-mid">35</span></td><td>2012/09/26</td><td class="salary-cell">$217,500</td></tr>
+                                    <tr><td>Jenette Caldwell</td><td>Development Lead</td><td><span class="office-pill office-NewYork">New York</span></td><td><span class="age-badge age-mid">30</span></td><td>2011/09/03</td><td class="salary-cell">$345,000</td></tr>
+                                    <tr><td>Yuri Berry</td><td>Chief Marketing Officer (CMO)</td><td><span class="office-pill office-NewYork">New York</span></td><td><span class="age-badge age-mid">40</span></td><td>2009/06/25</td><td class="salary-cell">$675,000</td></tr>
+                                    <tr><td>Caesar Vance</td><td>Pre-Sales Support</td><td><span class="office-pill office-NewYork">New York</span></td><td><span class="age-badge age-young">21</span></td><td>2011/12/12</td><td class="salary-cell">$106,450</td></tr>
+                                    <tr><td>Doris Wilder</td><td>Sales Assistant</td><td><span class="office-pill office-Sidney">Sidney</span></td><td><span class="age-badge age-young">23</span></td><td>2010/09/20</td><td class="salary-cell">$85,600</td></tr>
+                                    <tr><td>Angelica Ramos</td><td>Chief Executive Officer (CEO)</td><td><span class="office-pill office-London">London</span></td><td><span class="age-badge age-mid">47</span></td><td>2009/10/09</td><td class="salary-cell">$1,200,000</td></tr>
+                                    <tr><td>Gavin Joyce</td><td>Developer</td><td><span class="office-pill office-Edinburgh">Edinburgh</span></td><td><span class="age-badge age-mid">42</span></td><td>2010/12/22</td><td class="salary-cell">$92,575</td></tr>
+                                    <tr><td>Jennifer Chang</td><td>Regional Director</td><td><span class="office-pill office-Singapore">Singapore</span></td><td><span class="age-badge age-mid">28</span></td><td>2010/11/14</td><td class="salary-cell">$357,650</td></tr>
+                                    <tr><td>Brenden Wagner</td><td>Software Engineer</td><td><span class="office-pill office-SanFrancisco">San Francisco</span></td><td><span class="age-badge age-mid">28</span></td><td>2011/06/07</td><td class="salary-cell">$206,850</td></tr>
+                                    <tr><td>Fiona Green</td><td>Chief Operating Officer (COO)</td><td><span class="office-pill office-SanFrancisco">San Francisco</span></td><td><span class="age-badge age-mid">48</span></td><td>2010/03/11</td><td class="salary-cell">$850,000</td></tr>
+                                    <tr><td>Shou Itou</td><td>Regional Marketing</td><td><span class="office-pill office-Tokyo">Tokyo</span></td><td><span class="age-badge age-young">20</span></td><td>2011/08/14</td><td class="salary-cell">$163,000</td></tr>
+                                    <tr><td>Michelle House</td><td>Integration Specialist</td><td><span class="office-pill office-Sidney">Sidney</span></td><td><span class="age-badge age-mid">37</span></td><td>2011/06/02</td><td class="salary-cell">$95,400</td></tr>
+                                    <tr><td>Suki Burks</td><td>Developer</td><td><span class="office-pill office-London">London</span></td><td><span class="age-badge age-senior">53</span></td><td>2009/10/22</td><td class="salary-cell">$114,500</td></tr>
+                                    <tr><td>Prescott Bartlett</td><td>Technical Author</td><td><span class="office-pill office-London">London</span></td><td><span class="age-badge age-mid">27</span></td><td>2011/05/07</td><td class="salary-cell">$145,000</td></tr>
+                                    <tr><td>Gavin Cortez</td><td>Team Leader</td><td><span class="office-pill office-SanFrancisco">San Francisco</span></td><td><span class="age-badge age-young">22</span></td><td>2008/10/26</td><td class="salary-cell">$235,500</td></tr>
+                                    <tr><td>Martena Mccray</td><td>Post-Sales support</td><td><span class="office-pill office-Edinburgh">Edinburgh</span></td><td><span class="age-badge age-mid">46</span></td><td>2011/03/09</td><td class="salary-cell">$324,050</td></tr>
+                                    <tr><td>Unity Butler</td><td>Marketing Designer</td><td><span class="office-pill office-SanFrancisco">San Francisco</span></td><td><span class="age-badge age-mid">47</span></td><td>2009/12/09</td><td class="salary-cell">$85,675</td></tr>
+                                    <tr><td>Howard Hatfield</td><td>Office Manager</td><td><span class="office-pill office-SanFrancisco">San Francisco</span></td><td><span class="age-badge age-senior">51</span></td><td>2008/12/16</td><td class="salary-cell">$164,500</td></tr>
+                                    <tr><td>Hope Fuentes</td><td>Secretary</td><td><span class="office-pill office-SanFrancisco">San Francisco</span></td><td><span class="age-badge age-mid">41</span></td><td>2010/02/12</td><td class="salary-cell">$109,850</td></tr>
+                                    <tr><td>Vivian Harrell</td><td>Financial Controller</td><td><span class="office-pill office-SanFrancisco">San Francisco</span></td><td><span class="age-badge age-senior">62</span></td><td>2009/02/14</td><td class="salary-cell">$452,500</td></tr>
+                                    <tr><td>Timothy Mooney</td><td>Office Manager</td><td><span class="office-pill office-London">London</span></td><td><span class="age-badge age-mid">37</span></td><td>2008/12/11</td><td class="salary-cell">$136,200</td></tr>
+                                    <tr><td>Jackson Bradshaw</td><td>Director</td><td><span class="office-pill office-NewYork">New York</span></td><td><span class="age-badge age-senior">65</span></td><td>2008/09/26</td><td class="salary-cell">$645,750</td></tr>
+                                    <tr><td>Olivia Liang</td><td>Support Engineer</td><td><span class="office-pill office-Singapore">Singapore</span></td><td><span class="age-badge age-senior">64</span></td><td>2011/02/03</td><td class="salary-cell">$234,500</td></tr>
+                                    <tr><td>Bruno Nash</td><td>Software Engineer</td><td><span class="office-pill office-London">London</span></td><td><span class="age-badge age-mid">38</span></td><td>2011/05/03</td><td class="salary-cell">$163,500</td></tr>
+                                    <tr><td>Sakura Yamamoto</td><td>Support Engineer</td><td><span class="office-pill office-Tokyo">Tokyo</span></td><td><span class="age-badge age-mid">37</span></td><td>2009/08/19</td><td class="salary-cell">$139,575</td></tr>
+                                    <tr><td>Thor Walton</td><td>Developer</td><td><span class="office-pill office-NewYork">New York</span></td><td><span class="age-badge age-senior">61</span></td><td>2013/08/11</td><td class="salary-cell">$98,540</td></tr>
+                                    <tr><td>Finn Camacho</td><td>Support Engineer</td><td><span class="office-pill office-SanFrancisco">San Francisco</span></td><td><span class="age-badge age-mid">47</span></td><td>2009/07/07</td><td class="salary-cell">$87,500</td></tr>
+                                    <tr><td>Serge Baldwin</td><td>Data Coordinator</td><td><span class="office-pill office-Singapore">Singapore</span></td><td><span class="age-badge age-senior">64</span></td><td>2012/04/09</td><td class="salary-cell">$138,575</td></tr>
+                                    <tr><td>Zenaida Frank</td><td>Software Engineer</td><td><span class="office-pill office-NewYork">New York</span></td><td><span class="age-badge age-senior">63</span></td><td>2010/01/04</td><td class="salary-cell">$125,250</td></tr>
+                                    <tr><td>Zorita Serrano</td><td>Software Engineer</td><td><span class="office-pill office-SanFrancisco">San Francisco</span></td><td><span class="age-badge age-senior">56</span></td><td>2012/06/01</td><td class="salary-cell">$115,000</td></tr>
+                                    <tr><td>Jennifer Acosta</td><td>Junior Javascript Developer</td><td><span class="office-pill office-Edinburgh">Edinburgh</span></td><td><span class="age-badge age-mid">43</span></td><td>2013/02/01</td><td class="salary-cell">$75,650</td></tr>
+                                    <tr><td>Cara Stevens</td><td>Sales Assistant</td><td><span class="office-pill office-NewYork">New York</span></td><td><span class="age-badge age-mid">46</span></td><td>2011/12/06</td><td class="salary-cell">$145,600</td></tr>
+                                    <tr><td>Hermione Butler</td><td>Regional Director</td><td><span class="office-pill office-London">London</span></td><td><span class="age-badge age-mid">47</span></td><td>2011/03/21</td><td class="salary-cell">$356,250</td></tr>
+                                    <tr><td>Lael Greer</td><td>Systems Administrator</td><td><span class="office-pill office-London">London</span></td><td><span class="age-badge age-young">21</span></td><td>2009/02/27</td><td class="salary-cell">$103,500</td></tr>
+                                    <tr><td>Jonas Alexander</td><td>Developer</td><td><span class="office-pill office-SanFrancisco">San Francisco</span></td><td><span class="age-badge age-mid">30</span></td><td>2010/07/14</td><td class="salary-cell">$86,500</td></tr>
+                                    <tr><td>Shad Decker</td><td>Regional Director</td><td><span class="office-pill office-Edinburgh">Edinburgh</span></td><td><span class="age-badge age-senior">51</span></td><td>2008/11/13</td><td class="salary-cell">$183,000</td></tr>
+                                    <tr><td>Michael Bruce</td><td>Javascript Developer</td><td><span class="office-pill office-Singapore">Singapore</span></td><td><span class="age-badge age-mid">29</span></td><td>2011/06/27</td><td class="salary-cell">$183,000</td></tr>
+                                    <tr><td>Donna Snider</td><td>Customer Support</td><td><span class="office-pill office-NewYork">New York</span></td><td><span class="age-badge age-mid">27</span></td><td>2011/01/25</td><td class="salary-cell">$112,000</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- End Page Content -->
+
+        </div>
+
+        <footer class="sticky-footer">
+            <div class="container my-auto">
+                <div class="copyright text-center my-auto">
+                    <span>Hafsa's FYP &copy; 2024 &nbsp;·&nbsp; ML Project Dashboard</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<a class="scroll-to-top rounded" href="#page-top">
+    <i class="fas fa-angle-up"></i>
+</a>
+
+<!-- Logout Modal -->
+<div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" style="border-radius:18px;">
+            <div class="modal-header" style="background:linear-gradient(135deg,rgba(240,171,252,0.3),rgba(165,180,252,0.3));border-radius:18px 18px 0 0;">
+                <h5 class="modal-title" style="color:#7c3aed;font-weight:700;">Ready to Leave?</h5>
+                <button class="close" type="button" data-dismiss="modal"><span aria-hidden="true">×</span></button>
+            </div>
+            <div class="modal-body" style="color:#6b5b95;">Select "Logout" below if you are ready to end your current session.</div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                <a class="btn btn-primary" href="login.html">Logout</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="vendor/jquery/jquery.min.js"></script>
+<script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+<script src="js/sb-admin-2.min.js"></script>
+<script src="vendor/datatables/jquery.dataTables.min.js"></script>
+<script src="vendor/datatables/dataTables.bootstrap4.min.js"></script>
+
+<script>
+$(document).ready(function() {
+    $('#dataTable').DataTable({
+        pageLength: 10,
+        language: {
+            search: '<i class="fas fa-search" style="color:#c084fc;margin-right:6px;"></i>',
+            searchPlaceholder: 'Search employees...',
+            lengthMenu: 'Show _MENU_ employees',
+            info: 'Showing _START_ to _END_ of _TOTAL_ employees',
+            paginate: {
+                previous: '<i class="fas fa-chevron-left"></i>',
+                next: '<i class="fas fa-chevron-right"></i>'
+            }
+        }
+    });
+
+    // Export CSV button
+    $('.btn-export').on('click', function() {
+        var table = $('#dataTable').DataTable();
+        var csv = [];
+        var headers = [];
+        $('#dataTable thead th').each(function() { headers.push($(this).text().trim()); });
+        csv.push(headers.join(','));
+        table.rows().every(function() {
+            var row = [];
+            $(this.node()).find('td').each(function() {
+                row.push('"' + $(this).text().trim().replace(/"/g,'""') + '"');
+            });
+            csv.push(row.join(','));
+        });
+        var blob = new Blob([csv.join('\n')], { type: 'text/csv' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'employees.csv';
+        a.click();
+    });
+});
+</script>
+
+</body>
+</html>

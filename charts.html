@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Hafsa's FYP - Charts</title>
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Main CSS -->
+    <link href="css/sb-admin-2.css" rel="stylesheet">
+
+    <style>
+        /* =============================================
+           CHARTS PAGE - PASTEL GLASSMORPHISM THEME
+           ============================================= */
+        body {
+            background: #FFF0F8 !important;
+            font-family: 'Poppins', sans-serif !important;
+        }
+
+        /* Animated blobs */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.28;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatBlob 10s ease-in-out infinite alternate;
+        }
+        body::before {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, #f9a8d4, #c084fc);
+            top: -100px; left: -100px;
+        }
+        body::after {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, #a5f3fc, #818cf8);
+            bottom: -80px; right: -80px;
+            animation-delay: 4s;
+        }
+        @keyframes floatBlob {
+            0%   { transform: translate(0,0) scale(1); }
+            100% { transform: translate(35px,28px) scale(1.1); }
+        }
+
+        #wrapper, #content-wrapper, #content, .container-fluid {
+            position: relative; z-index: 1;
+        }
+
+        /* Topbar */
+        .topbar {
+            background: rgba(255,240,248,0.88) !important;
+            backdrop-filter: blur(14px) !important;
+            border-bottom: 1px solid rgba(240,171,252,0.3) !important;
+            box-shadow: 0 2px 20px rgba(192,132,252,0.1) !important;
+        }
+
+        /* Page heading */
+        .page-heading-section {
+            background: linear-gradient(135deg, rgba(240,171,252,0.35), rgba(165,180,252,0.35));
+            border-radius: 20px;
+            padding: 20px 28px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.65);
+            box-shadow: 0 4px 20px rgba(192,132,252,0.12);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            animation: slideDown 0.5s ease both;
+        }
+        @keyframes slideDown {
+            from { opacity:0; transform:translateY(-18px); }
+            to   { opacity:1; transform:translateY(0); }
+        }
+        .heading-icon {
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, #f0abfc, #818cf8);
+            border-radius: 14px;
+            display: flex; align-items:center; justify-content:center;
+            color: white; font-size: 1.2rem;
+            box-shadow: 0 4px 14px rgba(192,132,252,0.4);
+            flex-shrink: 0;
+        }
+        .page-heading-section h1 {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #9333ea, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .page-heading-section p {
+            margin: 3px 0 0;
+            font-size: 0.8rem;
+            color: #a78bca;
+        }
+
+        /* Section label */
+        .section-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #a855f7;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(168,85,247,0.3), transparent);
+        }
+
+        /* Stat chips */
+        .stat-chips {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.5s ease 0.1s both;
+        }
+        .stat-chip {
+            background: rgba(255,255,255,0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.8);
+            border-radius: 14px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 16px rgba(192,132,252,0.1);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .stat-chip:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(192,132,252,0.2);
+        }
+        .chip-icon {
+            width: 38px; height: 38px;
+            border-radius: 11px;
+            display: flex; align-items:center; justify-content:center;
+            font-size: 0.95rem; color: white; flex-shrink: 0;
+        }
+        .chip-label { font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#a78bca; }
+        .chip-value { font-size:1.15rem; font-weight:700; color:#3b1f8c; line-height:1; }
+
+        @keyframes fadeInUp {
+            from { opacity:0; transform:translateY(20px); }
+            to   { opacity:1; transform:translateY(0); }
+        }
+
+        /* Glass chart cards */
+        .glass-chart-card {
+            background: rgba(255,255,255,0.62) !important;
+            backdrop-filter: blur(18px) !important;
+            -webkit-backdrop-filter: blur(18px) !important;
+            border: 1px solid rgba(255,255,255,0.82) !important;
+            border-radius: 22px !important;
+            box-shadow: 0 8px 32px rgba(168,85,247,0.1) !important;
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(.23,1,.32,1), box-shadow 0.35s ease !important;
+            animation: fadeInUp 0.55s ease 0.15s both;
+        }
+        .glass-chart-card:hover {
+            transform: translateY(-6px) !important;
+            box-shadow: 0 20px 48px rgba(168,85,247,0.18) !important;
+        }
+        .glass-chart-card .card-header {
+            background: linear-gradient(135deg, rgba(240,171,252,0.35), rgba(165,180,252,0.35)) !important;
+            border-bottom: 1px solid rgba(255,255,255,0.6) !important;
+            padding: 16px 22px !important;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .glass-chart-card .card-header h6 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 0.92rem;
+            background: linear-gradient(90deg, #9333ea, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        .glass-chart-card .card-header h6::before {
+            content: '';
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f0abfc, #818cf8);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .glass-chart-card .card-body {
+            background: transparent !important;
+            padding: 20px 22px !important;
+        }
+
+        /* Chart legend pills */
+        .chart-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .legend-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            background: rgba(255,255,255,0.7);
+            border: 1px solid rgba(255,255,255,0.9);
+            color: #5a4e8c;
+        }
+        .legend-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* HR divider inside cards */
+        .glass-chart-card hr {
+            border-color: rgba(192,132,252,0.2) !important;
+            margin: 14px 0 10px !important;
+        }
+        .glass-chart-card .card-body code {
+            background: rgba(240,171,252,0.2);
+            color: #7c3aed;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+        }
+        .glass-chart-card .card-body p {
+            font-size: 0.82rem;
+            color: #7c6fae;
+            margin: 0;
+        }
+
+        /* Footer & scroll */
+        footer.sticky-footer {
+            background: rgba(255,240,248,0.75) !important;
+            backdrop-filter: blur(10px) !important;
+            border-top: 1px solid rgba(240,171,252,0.25) !important;
+            color: #a78bca !important;
+        }
+        .scroll-to-top {
+            background: linear-gradient(135deg, #f0abfc, #818cf8) !important;
+            border: none !important;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+<div id="wrapper">
+
+    <!-- Sidebar -->
+    <ul class="navbar-nav sidebar sidebar-dark accordion" id="accordionSidebar">
+        <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+            <div class="sidebar-brand-icon rotate-n-15"><i class="fas fa-laugh-wink"></i></div>
+            <div class="sidebar-brand-text mx-3">Hafsa's FYP</div>
+        </a>
+        <hr class="sidebar-divider my-0">
+        <li class="nav-item">
+            <a class="nav-link" href="index.html"><i class="fas fa-fw fa-tachometer-alt"></i><span>Dashboard</span></a>
+        </li>
+        <hr class="sidebar-divider">
+        <div class="sidebar-heading">Interface</div>
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
+                <i class="fas fa-fw fa-cog"></i><span>Components</span>
+            </a>
+            <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Custom Components:</h6>
+                    <a class="collapse-item" href="buttons.html">Buttons</a>
+                    <a class="collapse-item" href="cards.html">Cards</a>
+                </div>
+            </div>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities" aria-expanded="true" aria-controls="collapseUtilities">
+                <i class="fas fa-fw fa-wrench"></i><span>Utilities</span>
+            </a>
+            <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Custom Utilities:</h6>
+                    <a class="collapse-item" href="utilities-color.html">Colors</a>
+                    <a class="collapse-item" href="utilities-border.html">Borders</a>
+                    <a class="collapse-item" href="utilities-animation.html">Animations</a>
+                    <a class="collapse-item" href="utilities-other.html">Other</a>
+                </div>
+            </div>
+        </li>
+        <hr class="sidebar-divider">
+        <div class="sidebar-heading">Addons</div>
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages" aria-expanded="true" aria-controls="collapsePages">
+                <i class="fas fa-fw fa-folder"></i><span>Pages</span>
+            </a>
+            <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Login Screens:</h6>
+                    <a class="collapse-item" href="login.html">Login</a>
+                    <a class="collapse-item" href="register.html">Register</a>
+                    <a class="collapse-item" href="forgot-password.html">Forgot Password</a>
+                    <div class="collapse-divider"></div>
+                    <h6 class="collapse-header">Other Pages:</h6>
+                    <a class="collapse-item" href="404.html">404 Page</a>
+                    <a class="collapse-item" href="blank.html">Blank Page</a>
+                </div>
+            </div>
+        </li>
+        <li class="nav-item active">
+            <a class="nav-link" href="charts.html"><i class="fas fa-fw fa-chart-area"></i><span>Charts</span></a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="tables.html"><i class="fas fa-fw fa-table"></i><span>Tables</span></a>
+        </li>
+        <hr class="sidebar-divider d-none d-md-block">
+        <div class="text-center d-none d-md-inline">
+            <button class="rounded-circle border-0" id="sidebarToggle"></button>
+        </div>
+    </ul>
+
+    <div id="content-wrapper" class="d-flex flex-column">
+        <div id="content">
+
+            <!-- Topbar -->
+            <nav class="navbar navbar-expand navbar-light topbar mb-4 static-top">
+                <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
+                    <div class="input-group">
+                        <input type="text" class="form-control bg-light border-0 small" placeholder="Search for..." aria-label="Search">
+                        <div class="input-group-append">
+                            <button class="btn btn-primary" type="button"><i class="fas fa-search fa-sm"></i></button>
+                        </div>
+                    </div>
+                </form>
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item dropdown no-arrow mx-1">
+                        <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button" data-toggle="dropdown">
+                            <i class="fas fa-bell fa-fw"></i>
+                            <span class="badge badge-danger badge-counter">3+</span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown no-arrow mx-1">
+                        <a class="nav-link dropdown-toggle" href="#" id="messagesDropdown" role="button" data-toggle="dropdown">
+                            <i class="fas fa-envelope fa-fw"></i>
+                            <span class="badge badge-danger badge-counter">7</span>
+                        </a>
+                    </li>
+                    <div class="topbar-divider d-none d-sm-block"></div>
+                    <li class="nav-item dropdown no-arrow">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown">
+                            <span class="mr-2 d-none d-lg-inline text-gray-600 small">Hafsa</span>
+                            <img class="img-profile rounded-circle" src="img/i love you.jfif">
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+                            <a class="dropdown-item" href="#"><i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i> Profile</a>
+                            <a class="dropdown-item" href="#"><i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i> Settings</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                                <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i> Logout
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Page Content -->
+            <div class="container-fluid">
+
+                <!-- Page Heading -->
+                <div class="page-heading-section">
+                    <div class="heading-icon"><i class="fas fa-chart-bar"></i></div>
+                    <div>
+                        <h1>Data Visualizations</h1>
+                    </div>
+                </div>
+
+                <!-- Stat Chips -->
+                <div class="stat-chips">
+                    <div class="stat-chip">
+                        <div class="chip-icon" style="background:linear-gradient(135deg,#f9a8d4,#ec4899);">
+                            <i class="fas fa-chart-area"></i>
+                        </div>
+                        <div>
+                            <div class="chip-label">Area Chart</div>
+                            <div class="chip-value">Monthly</div>
+                        </div>
+                    </div>
+                    <div class="stat-chip">
+                        <div class="chip-icon" style="background:linear-gradient(135deg,#c084fc,#9333ea);">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div>
+                            <div class="chip-label">Bar Chart</div>
+                            <div class="chip-value">Quarterly</div>
+                        </div>
+                    </div>
+                    <div class="stat-chip">
+                        <div class="chip-icon" style="background:linear-gradient(135deg,#93c5fd,#3b82f6);">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div>
+                            <div class="chip-label">Donut Chart</div>
+                            <div class="chip-value">Distribution</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-label">Chart Visualizations</div>
+
+                <!-- Charts Row -->
+                <div class="row">
+
+                    <!-- Area + Bar column -->
+                    <div class="col-xl-8 col-lg-7">
+
+                        <!-- Area Chart -->
+                        <div class="card glass-chart-card shadow mb-4">
+                            <div class="card-header py-3 d-flex align-items-center justify-content-between">
+                                <h6 class="m-0 font-weight-bold">Area Chart — Monthly Earnings</h6>
+                                <span style="font-size:0.7rem;color:#a78bca;font-weight:600;">Last 12 Months</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-area">
+                                    <canvas id="myAreaChart"></canvas>
+                                </div>
+                                <div class="chart-legend" id="areaLegend"></div>
+                                <hr>
+                                <p>Chart script: <code>js/demo/chart-area-demo.js</code> — colors overridden to pastel palette below.</p>
+                            </div>
+                        </div>
+
+                        <!-- Bar Chart -->
+                        <div class="card glass-chart-card shadow mb-4">
+                            <div class="card-header py-3 d-flex align-items-center justify-content-between">
+                                <h6 class="m-0 font-weight-bold">Bar Chart — Revenue by Month</h6>
+                                <span style="font-size:0.7rem;color:#a78bca;font-weight:600;">2024</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-bar">
+                                    <canvas id="myBarChart"></canvas>
+                                </div>
+                                <div class="chart-legend" id="barLegend"></div>
+                                <hr>
+                                <p>Chart script: <code>js/demo/chart-bar-demo.js</code> — colors overridden to pastel palette below.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Donut column -->
+                    <div class="col-xl-4 col-lg-5">
+                        <div class="card glass-chart-card shadow mb-4">
+                            <div class="card-header py-3">
+                                <h6 class="m-0 font-weight-bold">Donut Chart — Distribution</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-pie pt-4">
+                                    <canvas id="myPieChart"></canvas>
+                                </div>
+                                <div class="chart-legend mt-3" id="pieLegend"></div>
+                                <hr>
+                                <p>Chart script: <code>js/demo/chart-pie-demo.js</code> — colors overridden to pastel palette below.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- End Page Content -->
+
+        </div>
+
+        <footer class="sticky-footer">
+            <div class="container my-auto">
+                <div class="copyright text-center my-auto">
+                    <span>Hafsa's FYP &copy; 2024 &nbsp;·&nbsp; ML Project Dashboard</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<a class="scroll-to-top rounded" href="#page-top">
+    <i class="fas fa-angle-up"></i>
+</a>
+
+<!-- Logout Modal -->
+<div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" style="border-radius:18px;">
+            <div class="modal-header" style="background:linear-gradient(135deg,rgba(240,171,252,0.3),rgba(165,180,252,0.3));border-radius:18px 18px 0 0;">
+                <h5 class="modal-title" style="color:#7c3aed;font-weight:700;">Ready to Leave?</h5>
+                <button class="close" type="button" data-dismiss="modal"><span aria-hidden="true">×</span></button>
+            </div>
+            <div class="modal-body" style="color:#6b5b95;">Select "Logout" below if you are ready to end your current session.</div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                <a class="btn btn-primary" href="login.html">Logout</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="vendor/jquery/jquery.min.js"></script>
+<script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+<script src="js/sb-admin-2.min.js"></script>
+<script src="vendor/chart.js/Chart.min.js"></script>
+
+<script>
+// =============================================
+// PASTEL COLOR PALETTE
+// =============================================
+var pastelPink    = 'rgba(249,168,212,0.85)';   // pink
+var pastelPurple  = 'rgba(192,132,252,0.85)';   // purple
+var pastelBlue    = 'rgba(147,197,253,0.85)';   // blue
+var pastelMint    = 'rgba(110,231,183,0.85)';   // mint
+var pastelAmber   = 'rgba(253,211,77,0.85)';    // amber
+var pastelPeach   = 'rgba(254,178,132,0.85)';   // peach
+
+var pastelPinkFill   = 'rgba(249,168,212,0.15)';
+var pastelPurpleFill = 'rgba(192,132,252,0.15)';
+
+// =============================================
+// AREA CHART
+// =============================================
+var ctxArea = document.getElementById('myAreaChart').getContext('2d');
+var areaChart = new Chart(ctxArea, {
+    type: 'line',
+    data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+        datasets: [
+            {
+                label: 'Earnings',
+                data: [15000,20000,18000,27000,24000,32000,30000,38000,36000,42000,40000,45000],
+                borderColor: 'rgba(192,132,252,1)',
+                backgroundColor: pastelPurpleFill,
+                borderWidth: 2.5,
+                pointBackgroundColor: 'rgba(192,132,252,1)',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2,
+                pointRadius: 5,
+                pointHoverRadius: 7,
+                fill: true,
+                tension: 0.4
+            },
+            {
+                label: 'Target',
+                data: [18000,22000,21000,25000,28000,30000,33000,35000,38000,40000,42000,44000],
+                borderColor: 'rgba(249,168,212,1)',
+                backgroundColor: pastelPinkFill,
+                borderWidth: 2.5,
+                borderDash: [5,5],
+                pointBackgroundColor: 'rgba(249,168,212,1)',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                fill: true,
+                tension: 0.4
+            }
+        ]
+    },
+    options: {
+        maintainAspectRatio: false,
+        layout: { padding: { left:10, right:25, top:25, bottom:0 } },
+        scales: {
+            xAxes: [{
+                gridLines: { display:false, drawBorder:false },
+                ticks: { fontColor:'#a78bca', fontSize:11 }
+            }],
+            yAxes: [{
+                gridLines: { color:'rgba(192,132,252,0.1)', drawBorder:false, borderDash:[2] },
+                ticks: {
+                    fontColor:'#a78bca', fontSize:11,
+                    callback: function(v){ return '$' + v.toLocaleString(); }
+                }
+            }]
+        },
+        legend: { display:false },
+        tooltips: {
+            backgroundColor: 'rgba(255,255,255,0.95)',
+            titleFontColor: '#6d28d9',
+            bodyFontColor: '#7c6fae',
+            borderColor: 'rgba(192,132,252,0.3)',
+            borderWidth: 1,
+            xPadding: 12, yPadding: 10,
+            callbacks: {
+                label: function(item){ return ' $' + item.yLabel.toLocaleString(); }
+            }
+        }
+    }
+});
+
+// Area legend pills
+var areaLegendEl = document.getElementById('areaLegend');
+[{color:'rgba(192,132,252,1)',label:'Earnings'},{color:'rgba(249,168,212,1)',label:'Target'}].forEach(function(l){
+    areaLegendEl.innerHTML += '<span class="legend-pill"><span class="legend-dot" style="background:'+l.color+'"></span>'+l.label+'</span>';
+});
+
+// =============================================
+// BAR CHART
+// =============================================
+var ctxBar = document.getElementById('myBarChart').getContext('2d');
+var barChart = new Chart(ctxBar, {
+    type: 'bar',
+    data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+        datasets: [{
+            label: 'Revenue',
+            data: [12000,19000,15000,28000,24000,35000,32000,40000,37000,44000,41000,48000],
+            backgroundColor: [
+                pastelPink, pastelPurple, pastelBlue, pastelMint,
+                pastelAmber, pastelPeach, pastelPink, pastelPurple,
+                pastelBlue, pastelMint, pastelAmber, pastelPeach
+            ],
+            borderColor: 'rgba(255,255,255,0.6)',
+            borderWidth: 2,
+            borderRadius: 8,
+            borderSkipped: false
+        }]
+    },
+    options: {
+        maintainAspectRatio: false,
+        layout: { padding: { left:10, right:25, top:25, bottom:0 } },
+        scales: {
+            xAxes: [{
+                gridLines: { display:false, drawBorder:false },
+                ticks: { fontColor:'#a78bca', fontSize:11 },
+                maxBarThickness: 40
+            }],
+            yAxes: [{
+                gridLines: { color:'rgba(192,132,252,0.1)', drawBorder:false, borderDash:[2] },
+                ticks: {
+                    fontColor:'#a78bca', fontSize:11,
+                    callback: function(v){ return '$' + v.toLocaleString(); }
+                }
+            }]
+        },
+        legend: { display:false },
+        tooltips: {
+            backgroundColor: 'rgba(255,255,255,0.95)',
+            titleFontColor: '#6d28d9',
+            bodyFontColor: '#7c6fae',
+            borderColor: 'rgba(192,132,252,0.3)',
+            borderWidth: 1,
+            xPadding: 12, yPadding: 10,
+            callbacks: {
+                label: function(item){ return ' $' + item.yLabel.toLocaleString(); }
+            }
+        }
+    }
+});
+
+// Bar legend
+var barLegendEl = document.getElementById('barLegend');
+[
+    {color:pastelPink,label:'Jan/Jul'},
+    {color:pastelPurple,label:'Feb/Aug'},
+    {color:pastelBlue,label:'Mar/Sep'},
+    {color:pastelMint,label:'Apr/Oct'},
+    {color:pastelAmber,label:'May/Nov'},
+    {color:pastelPeach,label:'Jun/Dec'}
+].forEach(function(l){
+    barLegendEl.innerHTML += '<span class="legend-pill"><span class="legend-dot" style="background:'+l.color+'"></span>'+l.label+'</span>';
+});
+
+// =============================================
+// DONUT / PIE CHART
+// =============================================
+var ctxPie = document.getElementById('myPieChart').getContext('2d');
+var pieChart = new Chart(ctxPie, {
+    type: 'doughnut',
+    data: {
+        labels: ['Training Data','Validation','Test Set','Unlabeled'],
+        datasets: [{
+            data: [55, 20, 15, 10],
+            backgroundColor: [
+                'rgba(192,132,252,0.85)',
+                'rgba(249,168,212,0.85)',
+                'rgba(147,197,253,0.85)',
+                'rgba(110,231,183,0.85)'
+            ],
+            hoverBackgroundColor: [
+                'rgba(192,132,252,1)',
+                'rgba(249,168,212,1)',
+                'rgba(147,197,253,1)',
+                'rgba(110,231,183,1)'
+            ],
+            borderColor: 'rgba(255,255,255,0.9)',
+            borderWidth: 3,
+            hoverOffset: 8
+        }]
+    },
+    options: {
+        maintainAspectRatio: false,
+        cutoutPercentage: 72,
+        legend: { display:false },
+        tooltips: {
+            backgroundColor: 'rgba(255,255,255,0.95)',
+            titleFontColor: '#6d28d9',
+            bodyFontColor: '#7c6fae',
+            borderColor: 'rgba(192,132,252,0.3)',
+            borderWidth: 1,
+            xPadding: 12, yPadding: 10,
+            callbacks: {
+                label: function(item, data){
+                    return ' ' + data.labels[item.index] + ': ' + data.datasets[0].data[item.index] + '%';
+                }
+            }
+        }
+    }
+});
+
+// Donut legend
+var pieLegendEl = document.getElementById('pieLegend');
+[
+    {color:'rgba(192,132,252,0.85)',label:'Training Data (55%)'},
+    {color:'rgba(249,168,212,0.85)',label:'Validation (20%)'},
+    {color:'rgba(147,197,253,0.85)',label:'Test Set (15%)'},
+    {color:'rgba(110,231,183,0.85)',label:'Unlabeled (10%)'}
+].forEach(function(l){
+    pieLegendEl.innerHTML += '<span class="legend-pill"><span class="legend-dot" style="background:'+l.color+'"></span>'+l.label+'</span>';
+});
+</script>
+
+</body>
+</html>

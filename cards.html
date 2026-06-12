@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Hafsa's FYP - ML Project Cards</title>
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Main CSS -->
+    <link href="css/sb-admin-2.css" rel="stylesheet">
+
+    <style>
+        /* =============================================
+           GLASSMORPHISM + ANIMATION THEME - CARDS PAGE
+           ============================================= */
+
+        /* --- Page background with animated blobs --- */
+        body {
+            background: #FFF0F8 !important;
+            font-family: 'Poppins', sans-serif !important;
+            overflow-x: hidden;
+        }
+
+        /* Floating background blobs */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatBlob 8s ease-in-out infinite alternate;
+        }
+        body::before {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, #f9a8d4, #c084fc);
+            top: -100px; left: -100px;
+        }
+        body::after {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, #a5f3fc, #818cf8);
+            bottom: -80px; right: -80px;
+            animation-delay: 3s;
+        }
+
+        @keyframes floatBlob {
+            0%   { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 30px) scale(1.1); }
+        }
+
+        #wrapper, #content-wrapper, #content, .container-fluid {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- Page heading --- */
+        .page-heading-section {
+            background: linear-gradient(135deg, rgba(240,171,252,0.4), rgba(165,180,252,0.4));
+            border-radius: 20px;
+            padding: 20px 28px;
+            margin-bottom: 28px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.6);
+            box-shadow: 0 4px 20px rgba(192,132,252,0.15);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            animation: slideDown 0.6s ease both;
+        }
+        .page-heading-section h1 {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #9333ea, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .page-heading-section .heading-icon {
+            width: 48px; height: 48px;
+            background: linear-gradient(135deg, #f0abfc, #818cf8);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 14px rgba(192,132,252,0.4);
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Section label --- */
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #a855f7;
+            margin-bottom: 14px;
+            padding-left: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(168,85,247,0.3), transparent);
+        }
+
+        /* =============================================
+           GLASSMORPHISM STAT CARDS (top row)
+           ============================================= */
+        .glass-stat-card {
+            background: rgba(255, 255, 255, 0.55) !important;
+            backdrop-filter: blur(16px) !important;
+            -webkit-backdrop-filter: blur(16px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.75) !important;
+            border-radius: 22px !important;
+            box-shadow: 0 8px 32px rgba(192,132,252,0.12), inset 0 1px 0 rgba(255,255,255,0.8) !important;
+            transition: transform 0.35s cubic-bezier(.23,1,.32,1), box-shadow 0.35s ease !important;
+            overflow: hidden;
+            position: relative;
+        }
+        .glass-stat-card::before {
+            content: '';
+            position: absolute;
+            top: -40%; right: -20%;
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            opacity: 0.12;
+            transition: transform 0.5s ease;
+        }
+        .glass-stat-card:hover {
+            transform: translateY(-8px) scale(1.02) !important;
+            box-shadow: 0 20px 48px rgba(192,132,252,0.25), inset 0 1px 0 rgba(255,255,255,0.9) !important;
+        }
+        .glass-stat-card:hover::before {
+            transform: scale(1.4);
+        }
+
+        /* Individual card accent colors */
+        .glass-stat-card.card-pink::before   { background: #f9a8d4; }
+        .glass-stat-card.card-purple::before { background: #c084fc; }
+        .glass-stat-card.card-blue::before   { background: #93c5fd; }
+        .glass-stat-card.card-mint::before   { background: #6ee7b7; }
+
+        .glass-stat-card .card-body { background: transparent !important; padding: 1.4rem 1.5rem; }
+
+        .stat-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .card-pink   .stat-label { color: #ec4899; }
+        .card-purple .stat-label { color: #9333ea; }
+        .card-blue   .stat-label { color: #3b82f6; }
+        .card-mint   .stat-label { color: #10b981; }
+
+        .stat-value {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #3b1f8c;
+            line-height: 1.1;
+        }
+
+        .stat-icon-wrap {
+            width: 52px; height: 52px;
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+        }
+        .card-pink   .stat-icon-wrap { background: linear-gradient(135deg, #f9a8d4, #ec4899); box-shadow: 0 6px 16px rgba(236,72,153,0.3); }
+        .card-purple .stat-icon-wrap { background: linear-gradient(135deg, #e879f9, #9333ea); box-shadow: 0 6px 16px rgba(147,51,234,0.3); }
+        .card-blue   .stat-icon-wrap { background: linear-gradient(135deg, #93c5fd, #3b82f6); box-shadow: 0 6px 16px rgba(59,130,246,0.3); }
+        .card-mint   .stat-icon-wrap { background: linear-gradient(135deg, #6ee7b7, #10b981); box-shadow: 0 6px 16px rgba(16,185,129,0.3); }
+
+        /* Progress bar inside stat card */
+        .stat-progress {
+            height: 5px;
+            border-radius: 10px;
+            background: rgba(0,0,0,0.06);
+            margin-top: 12px;
+            overflow: hidden;
+        }
+        .stat-progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            animation: fillBar 1.2s ease both;
+        }
+        .card-pink   .stat-progress-fill { background: linear-gradient(90deg, #f9a8d4, #ec4899); }
+        .card-purple .stat-progress-fill { background: linear-gradient(90deg, #e879f9, #9333ea); }
+        .card-blue   .stat-progress-fill { background: linear-gradient(90deg, #93c5fd, #3b82f6); }
+        .card-mint   .stat-progress-fill { background: linear-gradient(90deg, #6ee7b7, #10b981); }
+
+        @keyframes fillBar {
+            from { width: 0; }
+        }
+
+        /* =============================================
+           GLASSMORPHISM MAIN CARDS (bottom section)
+           ============================================= */
+        .glass-card {
+            background: rgba(255,255,255,0.6) !important;
+            backdrop-filter: blur(20px) !important;
+            -webkit-backdrop-filter: blur(20px) !important;
+            border: 1px solid rgba(255,255,255,0.8) !important;
+            border-radius: 20px !important;
+            box-shadow: 0 8px 32px rgba(168,85,247,0.10) !important;
+            transition: transform 0.35s cubic-bezier(.23,1,.32,1), box-shadow 0.35s ease !important;
+            overflow: hidden;
+        }
+        .glass-card:hover {
+            transform: translateY(-6px) !important;
+            box-shadow: 0 18px 40px rgba(168,85,247,0.2) !important;
+        }
+
+        .glass-card .card-header {
+            background: linear-gradient(135deg, rgba(240,171,252,0.35), rgba(165,180,252,0.35)) !important;
+            border-bottom: 1px solid rgba(255,255,255,0.6) !important;
+            padding: 16px 22px !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .glass-card .card-header h6 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 0.9rem;
+            background: linear-gradient(90deg, #9333ea, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-card .card-header .header-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f0abfc, #818cf8);
+            flex-shrink: 0;
+        }
+        .glass-card .card-body {
+            background: transparent !important;
+            color: #6b5b95;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            padding: 20px 22px !important;
+        }
+
+        /* Collapsable card special style */
+        .glass-card.collapsable-card .card-header {
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .glass-card.collapsable-card .card-header:hover {
+            background: linear-gradient(135deg, rgba(240,171,252,0.55), rgba(165,180,252,0.55)) !important;
+        }
+        .collapse-arrow {
+            margin-left: auto;
+            color: #c084fc;
+            transition: transform 0.3s ease;
+            font-size: 0.85rem;
+        }
+        .collapsed .collapse-arrow {
+            transform: rotate(-90deg);
+        }
+
+        /* Dropdown card */
+        .glass-card .dropdown-toggle .fa-ellipsis-v { color: #c084fc !important; }
+        .glass-card .dropdown-menu {
+            border-radius: 14px;
+            border: 1px solid rgba(240,171,252,0.4);
+            box-shadow: 0 10px 30px rgba(168,85,247,0.15);
+            overflow: hidden;
+        }
+        .glass-card .dropdown-item:hover { background: rgba(240,171,252,0.2); color: #7c3aed; }
+
+        /* =============================================
+           BADGE PILLS (new unique section)
+           ============================================= */
+        .pastel-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: default;
+        }
+        .pastel-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        }
+        .badge-rose    { background: rgba(251,207,232,0.7); color: #be185d; border: 1px solid rgba(251,207,232,0.9); }
+        .badge-violet  { background: rgba(221,214,254,0.7); color: #6d28d9; border: 1px solid rgba(221,214,254,0.9); }
+        .badge-sky     { background: rgba(186,230,253,0.7); color: #0369a1; border: 1px solid rgba(186,230,253,0.9); }
+        .badge-emerald { background: rgba(167,243,208,0.7); color: #065f46; border: 1px solid rgba(167,243,208,0.9); }
+        .badge-amber   { background: rgba(253,230,138,0.7); color: #92400e; border: 1px solid rgba(253,230,138,0.9); }
+        .badge-peach   { background: rgba(254,215,170,0.7); color: #c2410c; border: 1px solid rgba(254,215,170,0.9); }
+
+        /* =============================================
+           FEATURE HIGHLIGHT CARD (unique new card)
+           ============================================= */
+        .feature-card {
+            background: linear-gradient(135deg, rgba(240,171,252,0.25), rgba(165,180,252,0.25)) !important;
+            border: 1px solid rgba(255,255,255,0.8) !important;
+            border-radius: 22px !important;
+            backdrop-filter: blur(16px) !important;
+            padding: 28px !important;
+            transition: transform 0.35s ease, box-shadow 0.35s ease !important;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            bottom: -30px; right: -30px;
+            width: 140px; height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(192,132,252,0.2), transparent);
+        }
+        .feature-card:hover {
+            transform: translateY(-6px) !important;
+            box-shadow: 0 20px 48px rgba(168,85,247,0.18) !important;
+        }
+        .feature-icon {
+            width: 56px; height: 56px;
+            border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem;
+            color: white;
+            margin-bottom: 16px;
+        }
+        .feature-card h5 {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #3b1f8c;
+            margin-bottom: 8px;
+        }
+        .feature-card p {
+            font-size: 0.84rem;
+            color: #7c6fae;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* =============================================
+           ENTRANCE ANIMATIONS
+           ============================================= */
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease both;
+        }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        .delay-6 { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =============================================
+           TOPBAR & FOOTER
+           ============================================= */
+        .topbar {
+            background: rgba(255,240,248,0.85) !important;
+            backdrop-filter: blur(12px) !important;
+            border-bottom: 1px solid rgba(240,171,252,0.3) !important;
+            box-shadow: 0 2px 20px rgba(192,132,252,0.1) !important;
+        }
+        footer.sticky-footer {
+            background: rgba(255,240,248,0.7) !important;
+            backdrop-filter: blur(10px) !important;
+            border-top: 1px solid rgba(240,171,252,0.25) !important;
+            color: #a78bca !important;
+        }
+
+        /* scroll to top */
+        .scroll-to-top {
+            background: linear-gradient(135deg, #f0abfc, #818cf8) !important;
+            border: none !important;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <ul class="navbar-nav sidebar sidebar-dark accordion" id="accordionSidebar">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-laugh-wink"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">Hafsa's FYP</div>
+            </a>
+            <hr class="sidebar-divider my-0">
+            <li class="nav-item">
+                <a class="nav-link" href="index.html">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <hr class="sidebar-divider">
+            <div class="sidebar-heading">Interface</div>
+            <li class="nav-item active">
+                <a class="nav-link" href="#" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>Components</span>
+                </a>
+                <div id="collapseTwo" class="collapse show" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Custom Components:</h6>
+                        <a class="collapse-item" href="buttons.html">Buttons</a>
+                        <a class="collapse-item active" href="cards.html">ML Project Cards</a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities" aria-expanded="true" aria-controls="collapseUtilities">
+                    <i class="fas fa-fw fa-wrench"></i>
+                    <span>Utilities</span>
+                </a>
+                <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Custom Utilities:</h6>
+                        <a class="collapse-item" href="utilities-color.html">Colors</a>
+                        <a class="collapse-item" href="utilities-border.html">Borders</a>
+                        <a class="collapse-item" href="utilities-animation.html">Animations</a>
+                        <a class="collapse-item" href="utilities-other.html">Other</a>
+                    </div>
+                </div>
+            </li>
+            <hr class="sidebar-divider">
+            <div class="sidebar-heading">Addons</div>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages" aria-expanded="true" aria-controls="collapsePages">
+                    <i class="fas fa-fw fa-folder"></i>
+                    <span>Pages</span>
+                </a>
+                <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Login Screens:</h6>
+                        <a class="collapse-item" href="login.html">Login</a>
+                        <a class="collapse-item" href="register.html">Register</a>
+                        <a class="collapse-item" href="forgot-password.html">Forgot Password</a>
+                        <div class="collapse-divider"></div>
+                        <h6 class="collapse-header">Other Pages:</h6>
+                        <a class="collapse-item" href="404.html">404 Page</a>
+                        <a class="collapse-item" href="blank.html">Blank Page</a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="charts.html">
+                    <i class="fas fa-fw fa-chart-area"></i>
+                    <span>Charts</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="tables.html">
+                    <i class="fas fa-fw fa-table"></i>
+                    <span>Tables</span>
+                </a>
+            </li>
+            <hr class="sidebar-divider d-none d-md-block">
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+        </ul>
+        <!-- End of Sidebar -->
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light topbar mb-4 static-top">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
+                        <div class="input-group">
+                            <input type="text" class="form-control bg-light border-0 small" placeholder="Search for..." aria-label="Search">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" type="button">
+                                    <i class="fas fa-search fa-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropdown no-arrow mx-1">
+                            <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button" data-toggle="dropdown">
+                                <i class="fas fa-bell fa-fw"></i>
+                                <span class="badge badge-danger badge-counter">3+</span>
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown no-arrow mx-1">
+                            <a class="nav-link dropdown-toggle" href="#" id="messagesDropdown" role="button" data-toggle="dropdown">
+                                <i class="fas fa-envelope fa-fw"></i>
+                                <span class="badge badge-danger badge-counter">7</span>
+                            </a>
+                        </li>
+                        <div class="topbar-divider d-none d-sm-block"></div>
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">Hafsa</span>
+                                <img class="img-profile rounded-circle" src="img/i love you.jfif">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="#"><i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i> Profile</a>
+                                <a class="dropdown-item" href="#"><i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i> Settings</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i> Logout
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+                <!-- End Topbar -->
+
+                <!-- Page Content -->
+                <div class="container-fluid">
+
+                    <!-- Page Heading -->
+                    <div class="page-heading-section fade-in-up">
+                        <div class="heading-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div>
+                            <h1>ML Project Cards</h1>
+                        </div>
+                    </div>
+
+                    <!-- ===================== STAT CARDS ROW ===================== -->
+                    <div class="section-label fade-in-up delay-1">Quick Stats</div>
+                    <div class="row">
+
+                        <!-- Card 1: Monthly Earnings -->
+                        <div class="col-xl-3 col-md-6 mb-4 fade-in-up delay-1">
+                            <div class="card glass-stat-card card-pink h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="stat-label">Earnings (Monthly)</div>
+                                            <div class="stat-value">$40,000</div>
+                                            <div class="stat-progress">
+                                                <div class="stat-progress-fill" style="width:68%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="stat-icon-wrap">
+                                                <i class="fas fa-calendar"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Annual Earnings -->
+                        <div class="col-xl-3 col-md-6 mb-4 fade-in-up delay-2">
+                            <div class="card glass-stat-card card-purple h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="stat-label">Earnings (Annual)</div>
+                                            <div class="stat-value">$215,000</div>
+                                            <div class="stat-progress">
+                                                <div class="stat-progress-fill" style="width:82%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="stat-icon-wrap">
+                                                <i class="fas fa-dollar-sign"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Tasks -->
+                        <div class="col-xl-3 col-md-6 mb-4 fade-in-up delay-3">
+                            <div class="card glass-stat-card card-blue h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="stat-label">Tasks Completed</div>
+                                            <div class="stat-value">50%</div>
+                                            <div class="stat-progress">
+                                                <div class="stat-progress-fill" style="width:50%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="stat-icon-wrap">
+                                                <i class="fas fa-clipboard-list"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Pending -->
+                        <div class="col-xl-3 col-md-6 mb-4 fade-in-up delay-4">
+                            <div class="card glass-stat-card card-mint h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="stat-label">Pending Requests</div>
+                                            <div class="stat-value">18</div>
+                                            <div class="stat-progress">
+                                                <div class="stat-progress-fill" style="width:30%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="stat-icon-wrap">
+                                                <i class="fas fa-comments"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===================== BADGES SECTION (NEW) ===================== -->
+                    <div class="section-label fade-in-up delay-2">Status Badges</div>
+                    <div class="card glass-card mb-4 fade-in-up delay-3">
+                        <div class="card-header">
+                            <div class="header-dot"></div>
+                            <h6>Custom Pastel Badges</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap gap-2" style="gap:10px; display:flex; flex-wrap:wrap;">
+                                <span class="pastel-badge badge-rose"><i class="fas fa-circle" style="font-size:0.45rem;"></i> High Priority</span>
+                                <span class="pastel-badge badge-violet"><i class="fas fa-brain" style="font-size:0.7rem;"></i> Model Active</span>
+                                <span class="pastel-badge badge-sky"><i class="fas fa-sync-alt" style="font-size:0.7rem;"></i> Training</span>
+                                <span class="pastel-badge badge-emerald"><i class="fas fa-check-circle" style="font-size:0.7rem;"></i> Validated</span>
+                                <span class="pastel-badge badge-amber"><i class="fas fa-exclamation-triangle" style="font-size:0.7rem;"></i> Warning</span>
+                                <span class="pastel-badge badge-peach"><i class="fas fa-clock" style="font-size:0.7rem;"></i> Pending</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===================== FEATURE CARDS (NEW) ===================== -->
+                    <div class="section-label fade-in-up delay-3">ML Features</div>
+                    <div class="row mb-4">
+                        <div class="col-md-4 mb-4 fade-in-up delay-2">
+                            <div class="card feature-card h-100">
+                                <div class="feature-icon" style="background: linear-gradient(135deg, #f9a8d4, #ec4899); box-shadow: 0 6px 20px rgba(236,72,153,0.3);">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <h5>Model Accuracy</h5>
+                                <p>Track real-time model performance with live accuracy metrics, confusion matrix scores, and F1 evaluation.</p>
+                                <div class="mt-3">
+                                    <span class="pastel-badge badge-rose"><i class="fas fa-arrow-up" style="font-size:0.7rem;"></i> 94.7% Accuracy</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4 fade-in-up delay-3">
+                            <div class="card feature-card h-100">
+                                <div class="feature-icon" style="background: linear-gradient(135deg, #c084fc, #9333ea); box-shadow: 0 6px 20px rgba(147,51,234,0.3);">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <h5>Dataset Management</h5>
+                                <p>Manage training, validation, and test splits. Monitor dataset size, class balance, and feature distributions.</p>
+                                <div class="mt-3">
+                                    <span class="pastel-badge badge-violet"><i class="fas fa-table" style="font-size:0.7rem;"></i> 12,840 Samples</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4 fade-in-up delay-4">
+                            <div class="card feature-card h-100">
+                                <div class="feature-icon" style="background: linear-gradient(135deg, #93c5fd, #3b82f6); box-shadow: 0 6px 20px rgba(59,130,246,0.3);">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h5>Training Progress</h5>
+                                <p>Visualize epoch-by-epoch training curves, loss reduction, and early stopping triggers in real time.</p>
+                                <div class="mt-3">
+                                    <span class="pastel-badge badge-sky"><i class="fas fa-spinner" style="font-size:0.7rem;"></i> 87% Complete</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===================== GLASS CARDS ROW ===================== -->
+                    <div class="section-label fade-in-up delay-4">Card Components</div>
+                    <div class="row">
+                        <div class="col-lg-6">
+
+                            <!-- Default Card -->
+                            <div class="card glass-card mb-4 fade-in-up delay-2">
+                                <div class="card-header">
+                                    <div class="header-dot"></div>
+                                    <h6>Default Card Example</h6>
+                                </div>
+                                <div class="card-body">
+                                    This card uses Bootstrap's default styling combined with our glassmorphism override. The frosted glass effect, soft gradient header, and animated hover lift make it feel modern and polished.
+                                </div>
+                            </div>
+
+                            <!-- Basic Card -->
+                            <div class="card glass-card shadow mb-4 fade-in-up delay-3">
+                                <div class="card-header">
+                                    <div class="header-dot" style="background: linear-gradient(135deg, #6ee7b7, #10b981);"></div>
+                                    <h6>Basic Card Example</h6>
+                                </div>
+                                <div class="card-body">
+                                    The styling for this basic card uses glassmorphism — a frosted glass background with blur, a soft border, and a glowing hover shadow. No extra CSS libraries needed!
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-6">
+
+                            <!-- Dropdown Card -->
+                            <div class="card glass-card shadow mb-4 fade-in-up delay-3">
+                                <div class="card-header d-flex flex-row align-items-center justify-content-between">
+                                    <div style="display:flex; align-items:center; gap:10px;">
+                                        <div class="header-dot" style="background: linear-gradient(135deg, #fcd34d, #f59e0b);"></div>
+                                        <h6 style="margin:0; font-weight:700; font-size:0.9rem; background: linear-gradient(90deg, #9333ea, #ec4899); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Dropdown Card Example</h6>
+                                    </div>
+                                    <div class="dropdown no-arrow">
+                                        <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            <i class="fas fa-ellipsis-v fa-sm fa-fw" style="color:#c084fc;"></i>
+                                        </a>
+                                        <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink">
+                                            <div class="dropdown-header">Actions:</div>
+                                            <a class="dropdown-item" href="#">View Details</a>
+                                            <a class="dropdown-item" href="#">Export Data</a>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item text-danger" href="#">Delete</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Dropdown menus placed in card headers extend functionality beautifully. Click the <strong style="color:#9333ea;">purple ellipsis icon</strong> above to see the styled dropdown with contextual ML actions.
+                                </div>
+                            </div>
+
+                            <!-- Collapsable Card -->
+                            <div class="card glass-card collapsable-card shadow mb-4 fade-in-up delay-4">
+                                <a href="#collapseCardExample" class="d-block card-header py-3" data-toggle="collapse" role="button" aria-expanded="true" aria-controls="collapseCardExample">
+                                    <div style="display:flex; align-items:center; gap:10px;">
+                                        <div class="header-dot" style="background: linear-gradient(135deg, #93c5fd, #3b82f6);"></div>
+                                        <h6 style="margin:0; font-weight:700; font-size:0.9rem; background: linear-gradient(90deg, #9333ea, #ec4899); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Collapsable Card Example</h6>
+                                        <i class="fas fa-chevron-down collapse-arrow ml-auto"></i>
+                                    </div>
+                                </a>
+                                <div class="collapse show" id="collapseCardExample">
+                                    <div class="card-body">
+                                        This is a collapsable glassmorphism card. <strong style="color:#9333ea;">Click the card header</strong> to collapse and expand it. Notice the smooth chevron rotation animation!
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+                <!-- End Page Content -->
+
+            </div>
+            <!-- End Main Content -->
+
+            <footer class="sticky-footer">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Hafsa's FYP &copy; 2024 &nbsp;·&nbsp; ML Project Dashboard</span>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Logout Modal -->
+    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content" style="border-radius:18px; border:1px solid rgba(240,171,252,0.4);">
+                <div class="modal-header" style="background: linear-gradient(135deg, rgba(240,171,252,0.3), rgba(165,180,252,0.3)); border-radius:18px 18px 0 0;">
+                    <h5 class="modal-title" style="color:#7c3aed; font-weight:700;">Ready to Leave?</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="color:#6b5b95;">Select "Logout" below if you are ready to end your current session.</div>
+                <div class="modal-footer" style="border-top: 1px solid rgba(240,171,252,0.3);">
+                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                    <a class="btn btn-primary" href="login.html">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="js/sb-admin-2.min.js"></script>
+
+    <script>
+        // Chevron rotation on collapse toggle
+        document.querySelectorAll('[data-toggle="collapse"]').forEach(function(el) {
+            el.addEventListener('click', function() {
+                var arrow = this.querySelector('.collapse-arrow');
+                if (arrow) arrow.style.transform = arrow.style.transform === 'rotate(-90deg)' ? 'rotate(0deg)' : 'rotate(-90deg)';
+            });
+        });
+    </script>
+
+</body>
+</html>

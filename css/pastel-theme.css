@@ -1,0 +1,74 @@
+/* ===== GLOBAL PASTEL THEME (FOR WHOLE PROJECT) ===== */
+
+body {
+    background: #FFF8FC !important;
+    color: #6B5B95 !important;
+}
+
+/* Sidebar */
+.sidebar {
+    background: linear-gradient(180deg, #FFD6E8, #E6D6FF) !important;
+}
+
+.sidebar .nav-item .nav-link {
+    color: #6B5B95 !important;
+}
+
+.sidebar .nav-item .nav-link:hover {
+    background: #FCEEF5 !important;
+}
+
+/* Topbar */
+.topbar {
+    background: #FFFFFF !important;
+}
+
+/* ALL CARDS */
+.card,
+.card-header,
+.card-body {
+    background: #FFFFFF !important;
+    border: none !important;
+    border-radius: 18px !important;
+    color: #6B5B95 !important;
+}
+
+/* Shadow soft pastel */
+.card {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08) !important;
+}
+
+/* LEFT BORDER CARDS (SB ADMIN STATS) */
+.border-left-primary,
+.border-left-success,
+.border-left-info,
+.border-left-warning,
+.border-left-danger {
+    background: #FFF8FC !important;
+    border-left: 5px solid #D8B4FE !important;
+}
+
+/* BUTTONS */
+.btn-primary {
+    background: #C084FC !important;
+    border: none !important;
+}
+
+.btn-primary:hover {
+    background: #A855F7 !important;
+}
+
+/* TEXT COLORS */
+.text-primary { color: #C084FC !important; }
+.text-success { color: #A7F3D0 !important; }
+.text-info    { color: #93C5FD !important; }
+.text-warning { color: #FBCFE8 !important; }
+
+/* TABLES */
+table {
+    background: white !important;
+}
+
+thead {
+    background: #FCEEF5 !important;
+}
